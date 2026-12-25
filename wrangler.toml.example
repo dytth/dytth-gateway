@@ -1,0 +1,15 @@
+name = "dytth-analytics"
+main = "worker.js"
+compatibility_date = "2026-12-22"
+
+[[kv_namespaces]]
+binding = "ASSETS_KV"
+id = "<YOUR_KV_NAMESPACE_ID>"
+
+# Required secrets (set via `wrangler secret put`):
+# - TELEMETRY_BACKEND : Google Apps Script /exec URL for analytics logging
+# - PROJECTS_BACKEND  : Google Apps Script /exec URL for portfolio catalog JSON
+#
+# Optional:
+# - Configure a Cloudflare WAF Rate Limiting rule on POST /v1/ping
+#   (e.g., 10 requests / 10 seconds per cf.colo.id + ip.src -> block 10s).
